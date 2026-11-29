@@ -22,7 +22,7 @@ All options live in `config.lua`. `shared/config_registration.lua` registers man
 | `Config.defaultNationality` | `American` | Preselected value. |
 | `Config.allowFreeTextNationality` | `false` | Free text; server accepts any 2-32 character value. |
 
-The server validates nationality through `kora_multichar:server:validateNationality`: with a non-empty list and free text off the value must be in the list; otherwise it must be 2-32 characters. The UI font is Onest (SIL OFL 1.1, licence in `web/src/fonts`).
+The server validates nationality through `kora_multichar:server:validateNationality`: with a non-empty list and free text off the value must be in the list; otherwise it must be 2-32 characters. The UI font follows the `kora_theme` font setting (`--font-sans`, `--font-heading`); the resource ships no fonts of its own.
 
 ## Scenes and limits
 

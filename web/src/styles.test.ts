@@ -36,9 +36,8 @@ describe("edge insets", () => {
 });
 
 describe("theme", () => {
-  it("bundles Onest locally with a fallback stack and no remote font loading", () => {
-    expect(css).toMatch(/@font-face \{ font-family: "Onest";[^}]*url\("\.\/fonts\/onest-latin-wght-normal\.woff2"\)/);
-    expect(css).toMatch(/--font-sans: "Onest", [^;]*sans-serif;/);
+  it("follows the kora_theme fonts and loads none of its own", () => {
+    expect(css).not.toMatch(/@font-face|font-family:(?!\s*var\()|--font-sans:/);
     expect(css).not.toMatch(/fonts\.googleapis|fonts\.gstatic/);
   });
 

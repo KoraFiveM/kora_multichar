@@ -1,0 +1,38 @@
+name: Build up to date
+
+# FiveM serves the committed web/build output, so it must match the sources.
+on:
+  pull_request:
+    paths: ['web/**', '.github/workflows/build-up-to-date.yml']
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/build-up-to-date.yml']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # web/vite.config.ts imports ../../kora_theme/vite-plugin.mjs.
+      - uses: actions/checkout@v4
+        with:
+          path: kora_multichar
+      - uses: actions/checkout@v4
+        with:
+          repository: KoraFiveM/kora_theme
+          path: kora_theme
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: kora_multichar/web
+        run: |
+          npm ci
+          npm run build
+      - name: Committed build matches the sources
+        working-directory: kora_multichar
+        run: |
+          if [ -n "$(git status --porcelain -- web/build)" ]; then
+            git status --short -- web/build
+            echo "web/build is out of date: run 'npm run build' in web/ and commit the result." >&2
+            exit 1
+          fi
