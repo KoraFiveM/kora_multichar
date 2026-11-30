@@ -1,10 +1,10 @@
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local root = arg[1] or scriptDir .. '../../'
+local root = arg[1] or scriptDir .. '../../../'
 local support = arg[2] or root
 if root:sub(-1) ~= '/' then root = root .. '/' end
 if support:sub(-1) ~= '/' then support = support .. '/' end
 local kora_lib = support .. '../kora_lib/'
-package.path = support .. 'test/?.lua;' .. package.path
+package.path = support .. '.workspace/test/?.lua;' .. package.path
 local H = require('harness')
 local scenePath = arg[3] or root .. 'scene.lua'
 local checks = 0

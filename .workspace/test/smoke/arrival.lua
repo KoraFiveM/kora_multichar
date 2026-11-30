@@ -3,9 +3,9 @@
 -- ped, effect, fade in, hand the camera back). Runs scene.lua against stubbed
 -- natives with a fake clock that advances only when the code waits.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local resource = arg[1] or scriptDir .. '../../'
+local resource = arg[1] or scriptDir .. '../../../'
 local support = arg[2] or resource
-package.path = support .. '/test/?.lua;' .. package.path
+package.path = support .. '/.workspace/test/?.lua;' .. package.path
 local H = require('harness')
 
 local function vector(x, y, z, w)

@@ -1,6 +1,6 @@
 # kora_multichar agent guide
 
-`kora_multichar` is the Kora cinematic character select, spawn select and scene studio resource; it provides `qb-multicharacter` and `qb-spawn`. Layout: `fxmanifest.lua`, `config.lua` and `scenes.lua` (config and bundled scenes), `shared/` (scene schema, config registration), `server.lua` (modes, buckets, scene registry, commands), `client.lua`, `spawn.lua`, `scene.lua` (runtime), `creator.lua` (scene studio), `fft_hooks.lua`, `web/` (React NUI, compiled to `web/build`), `test/` (offline Lua smoke tests) and `tests/` (kora_qa feature files).
+`kora_multichar` is the Kora cinematic character select, spawn select and scene studio resource; it provides `qb-multicharacter` and `qb-spawn`. Layout: `fxmanifest.lua`, `config.lua` and `scenes.lua` (config and bundled scenes), `shared/` (scene schema, config registration), `server.lua` (modes, buckets, scene registry, commands), `client.lua`, `spawn.lua`, `scene.lua` (runtime), `creator.lua` (scene studio), `fft_hooks.lua`, `web/` (React NUI, compiled to `web/build`), `.workspace/test/` (offline Lua smoke tests) and `tests/` (kora_qa feature files).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

@@ -1,7 +1,7 @@
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local resource = arg[1] or scriptDir .. '../../'
+local resource = arg[1] or scriptDir .. '../../../'
 local support = arg[2] or resource
-package.path = support .. '/test/?.lua;' .. package.path
+package.path = support .. '/.workspace/test/?.lua;' .. package.path
 local H = require('harness')
 local equal = H.equal
 local function noop() end
