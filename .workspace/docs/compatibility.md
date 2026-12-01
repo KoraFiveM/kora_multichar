@@ -38,4 +38,3 @@ This resource itself answers `qb-multicharacter:server:GetServerLogs` (always an
 - `kora_lib`: `Kora.callback`, `Kora.commands`, `Kora.permissions`, `Kora.config`, `Kora.freecam`, `Kora.keybind`, `Kora.nui.copyToClipboard`.
 - `kora_theme`: client bridge.
 - `kora_voice`: on servers without the `kora_core` bucket export, the fallback bucket change triggers `kora_voice:server:bucketChanged`.
-- `kora_qa`: `qa_feature '.workspace/qa/*.feature'` declares the Gherkin scenarios in `.workspace/qa/`.
