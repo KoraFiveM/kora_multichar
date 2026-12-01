@@ -26,7 +26,7 @@ The server validates nationality through `kora_multichar:server:validateNational
 
 ## Scenes and limits
 
-`Config.scenes` holds scene definitions (filled by `scenes.lua`); see [Scenes](./scenes.md).
+`Config.scenes` holds scene definitions (filled by `shared/scenes.lua`); see [Scenes](./scenes.md).
 
 | Option | Default |
 | --- | --- |

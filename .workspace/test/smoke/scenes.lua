@@ -18,7 +18,7 @@ end } }
 
 dofile(root .. 'config.lua')
 dofile(root .. 'shared/scene.lua')
-dofile(root .. 'scenes.lua')
+dofile(root .. 'shared/scenes.lua')
 
 local function character(job, jobGrade, gang, gangGrade, duty)
     return {

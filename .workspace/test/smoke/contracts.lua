@@ -12,7 +12,7 @@ local function read(path)
     return body
 end
 
-local server, runtime, client, spawn, creator = read('server.lua'), read('scene.lua'), read('client.lua'), read('spawn.lua'), read('creator.lua')
+local server, runtime, client, spawn, creator = read('server/server.lua'), read('client/scene.lua'), read('client/client.lua'), read('client/spawn.lua'), read('client/creator.lua')
 
 H.test('server owns private buckets and the replicated cinematic mode', function()
     H.truthy(server:find("Player(src).state:set('kora_multichar:mode'", 1, true), 'server must publish kora_multichar:mode')
