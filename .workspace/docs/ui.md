@@ -23,4 +23,4 @@ Open with `/multicharscene` (see [Commands](./commands.md)). It can create, load
 - Timeline: cue editing, scrubbing, loop and live preview. Validate checks the draft against the scene schema.
 - **Copy Config** and **Copy Registration** produce sorted Lua with three-decimal coordinates and copy it to the clipboard.
 
-The studio never writes files or a database; paste the output into `scenes.lua`/`Config.scenes` or into a `RegisterScene` call after review.
+The studio never writes files or a database; paste the output into `shared/scenes.lua`/`Config.scenes` or into a `RegisterScene` call after review.

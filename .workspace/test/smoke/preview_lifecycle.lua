@@ -80,7 +80,7 @@ local function host(withClient)
         'ShutdownLoadingScreen','ShutdownLoadingScreenNui','SetNuiFocus','TriggerServerEvent','SetEntityCoords','NetworkResurrectLocalPlayer',
         'NetworkOverrideClockTime','SetWeatherTypeNow','SetWeatherTypeNowPersist','SetTimecycleModifier','SetTimecycleModifierStrength'}) do e[name]=noop end
     assert(loadfile(support..'/shared/scene.lua','t',e))()
-    assert(loadfile(resource..'/scene.lua','t',e))()
+    assert(loadfile(resource..'/client/scene.lua','t',e))()
     if withClient then
         q.catalog={default=scene('default'),preferred=scene('preferred',10)}
         q.catalog.preferred.selectors={{job='police'}}; q.catalog.preferred.priority=1
@@ -116,7 +116,7 @@ local function host(withClient)
         e.SceneRuntime.loadCharacter=function(s,m,k)
             q.loads[#q.loads+1]={scene=s and s.id,model=m}; return actual(s,m,k)
         end
-        assert(loadfile(resource..'/client.lua','t',e))()
+        assert(loadfile(resource..'/client/client.lua','t',e))()
         q.events['qb-multicharacter:client:chooseChar']()
     end
     return e,q
@@ -215,7 +215,7 @@ for _,phase in ipairs({'skin','catalog','newcatalog'}) do
                 end)
                 equal(run(ending),'leave','cancellation still awaiting server')
             elseif cancel=='spawn' then
-                assert(loadfile(resource..'/spawn.lua','t',e))()
+                assert(loadfile(resource..'/client/spawn.lua','t',e))()
                 q.events['qb-spawn:client:openUI'](true)
             else
                 q.pauseEnter=true

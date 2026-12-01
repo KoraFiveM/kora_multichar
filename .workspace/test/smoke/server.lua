@@ -97,8 +97,8 @@ _G.GetEntityCoords = function(handle) return pedAt[handle - 1000] end
 
 dofile(root .. 'config.lua')
 dofile(root .. 'shared/scene.lua')
-dofile(root .. 'scenes.lua')
-dofile(root .. 'server.lua')
+dofile(root .. 'shared/scenes.lua')
+dofile(root .. 'server/server.lua')
 
 H.test('selection and spawn modes preserve the original bucket until final cleanup', function()
     local ok = callbacks['kora_multichar:server:enterMode'](7, 'selection')
@@ -426,7 +426,7 @@ end)
 H.test('a rejected bundled scene is reported through Kora.logging.error with the reason in fields', function()
     logged = {}
     Config.scenes.__broken = { label = 'broken' }
-    dofile(root .. 'server.lua')
+    dofile(root .. 'server/server.lua')
     Config.scenes.__broken = nil
     local call
     for _, entry in ipairs(logged) do if entry.event == 'scene.bundled_rejected' then call = entry end end

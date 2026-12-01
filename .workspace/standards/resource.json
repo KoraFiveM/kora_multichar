@@ -3,21 +3,21 @@
   "standardsRevision": "2026-11-12.2",
   "realms": {
     "client": [
-      "client.lua",
-      "creator.lua",
-      "fft_hooks.lua",
-      "scene.lua",
-      "spawn.lua"
+      "client/client.lua",
+      "client/creator.lua",
+      "client/fft_hooks.lua",
+      "client/scene.lua",
+      "client/spawn.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
-      "server.lua"
+      "server/kora_versioncheck.lua",
+      "server/server.lua"
     ],
     "shared": [
       "config.lua",
-      "scenes.lua",
       "shared/config_registration.lua",
-      "shared/scene.lua"
+      "shared/scene.lua",
+      "shared/scenes.lua"
     ],
     "manifest": [
       "fxmanifest.lua"
@@ -32,7 +32,7 @@
       ".workspace/test/smoke/scenes.lua",
       ".workspace/test/smoke/server.lua",
       ".workspace/test/smoke/spawn.lua",
-      "tests/qa.lua"
+      ".workspace/qa/qa.lua"
     ]
   },
   "exclude": [

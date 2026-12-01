@@ -16,7 +16,7 @@ _G.vector4 = function(x, y, z, w) return vector(x, y, z, w) end
 dofile(root .. 'config.lua')
 
 _G.AddEventHandler = function() end
-dofile(root .. 'scene.lua')
+dofile(root .. 'client/scene.lua')
 
 local netHandlers, nuiMessages = {}, {}
 _G.RegisterNetEvent = function(name, handler) netHandlers[name] = handler end
@@ -37,7 +37,7 @@ _G.Kora = {
     end,
     require = { current = function(path) return dofile(root .. path) end },
 }
-dofile(root .. 'spawn.lua')
+dofile(root .. 'client/spawn.lua')
 
 ---@return table locations, table payload
 local function buildList(position)
@@ -169,7 +169,7 @@ Kora.callback.trigger = function(name)
     if name == 'kora_multichar:server:enterMode' then return true end
     return ownedHouses
 end
-dofile(root .. 'spawn.lua')
+dofile(root .. 'client/spawn.lua')
 
 H.test('one-screen arrivals publish the translated label and English fallback description', function()
     _G.multicharHasCharacter = function() return true end

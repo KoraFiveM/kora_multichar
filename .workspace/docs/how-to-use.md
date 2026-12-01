@@ -18,7 +18,7 @@ Kora Multichar owns presentation: the character list, the live preview camera an
 
 4. **Load** — Choosing a character sends `qb-multicharacter:server:loadUserData`; kora_core logs the character in and kora_core's compat layer then fires the spawn events below.
 
-5. **Spawn selection** — kora_core's compat fires `qb-spawn:client:setupSpawns` (with the loaded character data) and `qb-spawn:client:openUI`. spawn.lua builds the location carousel — last location (or the configured first-arrival point for a new character), the fixed `Config.spawns` list, owned houses (`qb-spawn:server:getOwnedHouses`) and, with qb-apartments running, starting apartments — and enters `spawn` mode. Choosing a location (or a brand-new character's automatic default) ends the cinematic, teleports and resurrects the player ped, and fires the server event `QBCore:Server:OnPlayerLoaded`.
+5. **Spawn selection** — kora_core's compat fires `qb-spawn:client:setupSpawns` (with the loaded character data) and `qb-spawn:client:openUI`. client/spawn.lua builds the location carousel — last location (or the configured first-arrival point for a new character), the fixed `Config.spawns` list, owned houses (`qb-spawn:server:getOwnedHouses`) and, with qb-apartments running, starting apartments — and enters `spawn` mode. Choosing a location (or a brand-new character's automatic default) ends the cinematic, teleports and resurrects the player ped, and fires the server event `QBCore:Server:OnPlayerLoaded`.
 
 6. **Spawn complete** — Once the screen has actually faded back in, the client fires `kora_multichar:client:spawnComplete(isNew)` — see below.
 
@@ -35,7 +35,7 @@ AddEventHandler('kora_multichar:client:spawnComplete', function(isNew)
 end)
 ```
 
-- Fired from `finishAt(coords, forceNew)` in client.lua, the single finalisation path shared by the fixed-location, last-location and spawn-carousel flows (`multicharFinishSpawn`).
+- Fired from `finishAt(coords, forceNew)` in client/client.lua, the single finalisation path shared by the fixed-location, last-location and spawn-carousel flows (`multicharFinishSpawn`).
 - It fires from a bounded wait loop (`announceSpawnComplete`) that polls `IsScreenFadedIn()` for up to 5 seconds after `DoScreenFadeIn(500)`, so it fires once the fade has actually completed or after that 5-second ceiling, whichever comes first — never before the ped has been moved, resurrected, revealed, unfrozen and un-collided.
 - It is deliberately not tied to the `kora_multichar:mode` state bag clearing: that clears earlier, before the teleport, and replicates asynchronously, which would wake listeners while the ped was still being placed.
 - `isNew` is `true` only for a just-created character's first spawn (set when kora_core's `qb-multicharacter:client:closeNUIdefault` lands, or passed through from the spawn carousel for a new character's chosen location).
@@ -45,7 +45,7 @@ end)
 Character-select previews and the spawn carousel both run through a disposable, client-local "scene" built from the SceneSchema format (shared/scene.lua) and executed by SceneRuntime (scene.lua). A scene describes an anchor point, world time/weather, the previewed character's pose, any extra peds/vehicles/props, named cameras, and a timed cue timeline (camera cuts, animations, particles, native sounds, vehicle routes/state).
 
 - `Config.cameraMode = 'focus'` (default) keeps the camera settled on the previewed ped and only moves it when the selection changes; scene timeline camera cues are ignored (every other cue type still plays). `'cycle'` is the original behaviour: the timeline keeps cutting between its close/focal/establishing cameras on a loop.
-- Six bundled scenes ship in scenes.lua (`civilian` — the default fallback, `police`, `ambulance`, `mechanic`, `ballas`, `vagos`), matched to a character by job or gang `selectors` and a `priority` (highest wins). Add more via `Config.scenes` or `exports.kora_multichar:RegisterScene` — a selector-matched scene always outranks the `civilian` default.
+- Six bundled scenes ship in shared/scenes.lua (`civilian` — the default fallback, `police`, `ambulance`, `mechanic`, `ballas`, `vagos`), matched to a character by job or gang `selectors` and a `priority` (highest wins). Add more via `Config.scenes` or `exports.kora_multichar:RegisterScene` — a selector-matched scene always outranks the `civilian` default.
 - Character select and the spawn carousel each isolate the player in their own personal routing bucket (`Config.buckets.selectionBase` / a per-player offset) with ambient population optionally disabled, and restore the player's previous bucket when the session ends. kora_clothing's first-character fitting room runs afterward, in its own bucket, not inside this session.
 - The spawn carousel additionally flies a cinematic camera between chosen locations (`Config.spawnFlight`): lift away, cruise at a distance-scaled altitude while the destination streams in, then descend along the destination's approach vector.
 

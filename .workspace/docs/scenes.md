@@ -7,7 +7,7 @@ A scene is the staged backdrop for a character preview: an anchor, the character
 
 ## Bundled scenes
 
-`scenes.lua` ships six base-game scenes: a civilian sunset on Vespucci sand with two jet-ski riders (priority 0, the default), a police robbery response at a Strawberry 24/7, an active Pillbox paramedic response, a Benny's mechanic workshop, Ballas at Davis and Vagos at Rancho. Career scenes have priority 200, gang scenes 100. Saved clothing is always used; scenes never force uniforms.
+`shared/scenes.lua` ships six base-game scenes: a civilian sunset on Vespucci sand with two jet-ski riders (priority 0, the default), a police robbery response at a Strawberry 24/7, an active Pillbox paramedic response, a Benny's mechanic workshop, Ballas at Davis and Vagos at Rancho. Career scenes have priority 200, gang scenes 100. Saved clothing is always used; scenes never force uniforms.
 
 ## Selection and resolution
 

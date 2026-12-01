@@ -8,7 +8,7 @@ sidebar_position: 2
 
 The only public exports kora_multichar offers to other resources: registering and removing character-selection scenes at runtime, for a job or gang resource that wants its own cinematic without editing `Config.scenes` directly. Everything else — character list, preview, creation, spawn — is reached through events and callbacks, most of them kora_core's own `qb-multicharacter:*` compatibility layer (see Compatibility with kora_core above), not through kora_multichar exports.
 
-Namespace: `exports.kora_multichar` · Source: `server.lua`
+Namespace: `exports.kora_multichar` · Source: `server/server.lua`
 
 ## Functions
 

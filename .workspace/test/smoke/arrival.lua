@@ -177,7 +177,7 @@ local function host(overrides)
     end
 
     assert(loadfile(support .. '/shared/scene.lua', 't', e))()
-    assert(loadfile(resource .. '/scene.lua', 't', e))()
+    assert(loadfile(resource .. '/client/scene.lua', 't', e))()
     return e, q
 end
 

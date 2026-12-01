@@ -6,7 +6,7 @@ if support:sub(-1) ~= '/' then support = support .. '/' end
 local kora_lib = support .. '../kora_lib/'
 package.path = support .. '.workspace/test/?.lua;' .. package.path
 local H = require('harness')
-local scenePath = arg[3] or root .. 'scene.lua'
+local scenePath = arg[3] or root .. 'client/scene.lua'
 local checks = 0
 local function eq(value, expected, label)
     H.equal(value, expected, label)
