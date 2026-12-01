@@ -76,4 +76,4 @@ No migration is needed. This resource has no SQL and no tables of its own; chara
 
 ## Optional: FFT hooks
 
-`fft_hooks.lua` is inert unless the convar `fft_kora_hooks` is `true`. See [Events](./events.md#fft-hooks).
+`client/fft_hooks.lua` is inert unless the convar `fft_kora_hooks` is `true`. See [Events](./events.md#fft-hooks).

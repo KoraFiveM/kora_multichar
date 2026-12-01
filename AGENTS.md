@@ -1,6 +1,6 @@
 # kora_multichar agent guide
 
-`kora_multichar` is the Kora cinematic character select, spawn select and scene studio resource; it provides `qb-multicharacter` and `qb-spawn`. Layout: `fxmanifest.lua`, `config.lua` (config), `shared/` (`scene.lua` scene schema, `scenes.lua` bundled scenes, config registration), `server/server.lua` (modes, buckets, scene registry, commands), `client/` (`client.lua`, `spawn.lua`, `scene.lua` runtime, `creator.lua` scene studio), `fft_hooks.lua`, `web/` (React NUI, compiled to `web/build`), `.workspace/test/` (offline Lua smoke tests) and `.workspace/qa/` (kora_qa feature files).
+`kora_multichar` is the Kora cinematic character select, spawn select and scene studio resource; it provides `qb-multicharacter` and `qb-spawn`. Layout: `fxmanifest.lua`, `config.lua` (config), `shared/` (`scene.lua` scene schema, `scenes.lua` bundled scenes, config registration), `server/server.lua` (modes, buckets, scene registry, commands), `client/` (`client.lua`, `spawn.lua`, `scene.lua` runtime, `creator.lua` scene studio), `client/fft_hooks.lua` (optional FFT hooks), `web/` (React NUI, compiled to `web/build`), `.workspace/test/` (offline Lua smoke tests) and `.workspace/qa/` (kora_qa feature files). Release notes live in `.workspace/patchnotes.md` and `.workspace/CHANGELOG.md`; the version check is `server/kora_versioncheck.lua`.
 
 ## Documentation
 

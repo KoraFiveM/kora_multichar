@@ -5,12 +5,12 @@
     "client": [
       "client/client.lua",
       "client/creator.lua",
+      "client/fft_hooks.lua",
       "client/scene.lua",
-      "client/spawn.lua",
-      "fft_hooks.lua"
+      "client/spawn.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
+      "server/kora_versioncheck.lua",
       "server/server.lua"
     ],
     "shared": [

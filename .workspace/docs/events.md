@@ -52,4 +52,4 @@ Internal to the bundled UI: `multichar:preview`, `multichar:createPreview`, `mul
 
 ## FFT hooks
 
-`fft_hooks.lua` returns immediately unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction`, which only work for the `fft` resource with an active `fftSession` state. Actions: `enterMode`, `leaveMode`, `validateNationality`, `scenes`, `serverLogs`. It sends the same callbacks as the client and never logs in, creates or deletes characters.
+`client/fft_hooks.lua` returns immediately unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction`, which only work for the `fft` resource with an active `fftSession` state. Actions: `enterMode`, `leaveMode`, `validateNationality`, `scenes`, `serverLogs`. It sends the same callbacks as the client and never logs in, creates or deletes characters.
