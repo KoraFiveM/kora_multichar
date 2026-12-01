@@ -31,8 +31,7 @@
       ".workspace/test/smoke/scene_assets.lua",
       ".workspace/test/smoke/scenes.lua",
       ".workspace/test/smoke/server.lua",
-      ".workspace/test/smoke/spawn.lua",
-      ".workspace/qa/qa.lua"
+      ".workspace/test/smoke/spawn.lua"
     ]
   },
   "exclude": [
