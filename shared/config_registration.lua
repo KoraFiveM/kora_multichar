@@ -2,7 +2,9 @@ local sceneOptions = {}
 for id, scene in pairs(Config.scenes) do
     sceneOptions[#sceneOptions + 1] = { value = id, label = scene.label or id }
 end
-table.sort(sceneOptions, function(a, b) return a.value < b.value end)
+table.sort(sceneOptions, function(a, b)
+    return a.value < b.value
+end)
 
 local defaultScene = Config.defaultScene
 Config.defaultScene = Kora.config.enum(Config.defaultScene, {
@@ -16,7 +18,8 @@ Config.scenes = Kora.config.map(Config.scenes, Kora.config.object({}), {
     requiredKeys = { defaultScene },
 })
 Config.previewWatchdogMs = Kora.config.number(Config.previewWatchdogMs, {
-    min = 0, live = true,
+    min = 0,
+    live = true,
     label = 'Preview watchdog (ms)',
     description = 'How long a character-select preview may stay on the loading cover before the interface gives up, hides the cover and shows an error. Set to 0 to disable the watchdog. Applies the next time character select opens.',
 })
@@ -40,7 +43,9 @@ Config.ui.confirmDiscardOnClose = Kora.config.boolean(Config.ui.confirmDiscardOn
     description = 'When enabled, closing the Create Identity dialog with the close button, Cancel or Escape after typing asks "Discard?" inside the dialog first. When disabled it closes immediately and the typed details are cleared. Applies the next time character select opens.',
 })
 Config.ui.brandName = Kora.config.string(Config.ui.brandName, {
-    live = true, minLength = 1, maxLength = 32,
+    live = true,
+    minLength = 1,
+    maxLength = 32,
     label = 'Brand name',
     description = 'The brand text shown above "Choose your story" and on the loading cover. Applies the next time character select opens.',
 })
@@ -50,57 +55,74 @@ Config.ui.showNewSlotBadge = Kora.config.boolean(Config.ui.showNewSlotBadge, {
     description = 'When enabled, the "Available character slot" card carries a NEW badge. Off by default. Applies the next time character select opens.',
 })
 Config.ui.profile.career.label = Kora.config.string(Config.ui.profile.career.label, {
-    live = true, minLength = 1, maxLength = 32,
+    live = true,
+    minLength = 1,
+    maxLength = 32,
     label = 'Profile card title: Career',
     description = 'The title of the Career card on the character Profile panel. Applies the next time character select opens.',
 })
 Config.ui.profile.affiliation.label = Kora.config.string(Config.ui.profile.affiliation.label, {
-    live = true, minLength = 1, maxLength = 32,
+    live = true,
+    minLength = 1,
+    maxLength = 32,
     label = 'Profile card title: Affiliation',
     description = 'The title of the Affiliation card on the character Profile panel. Applies the next time character select opens.',
 })
 Config.ui.profile.finances.label = Kora.config.string(Config.ui.profile.finances.label, {
-    live = true, minLength = 1, maxLength = 32,
+    live = true,
+    minLength = 1,
+    maxLength = 32,
     label = 'Profile card title: Finances',
     description = 'The title of the Finances card on the character Profile panel. Applies the next time character select opens.',
 })
 Config.ui.profile.birthDate.label = Kora.config.string(Config.ui.profile.birthDate.label, {
-    live = true, minLength = 1, maxLength = 32,
+    live = true,
+    minLength = 1,
+    maxLength = 32,
     label = 'Profile card title: Birth date',
     description = 'The title of the Birth date card on the character Profile panel. Applies the next time character select opens.',
 })
 Config.ui.profile.birthDate.description = Kora.config.string(Config.ui.profile.birthDate.description, {
-    live = true, maxLength = 48,
+    live = true,
+    maxLength = 48,
     label = 'Profile card description: Birth date',
     description = 'The small line under the Birth date value on the character Profile panel. Leave it empty to show no description; the card then collapses to its title and value. Applies the next time character select opens.',
 })
 Config.ui.profile.nationality.label = Kora.config.string(Config.ui.profile.nationality.label, {
-    live = true, minLength = 1, maxLength = 32,
+    live = true,
+    minLength = 1,
+    maxLength = 32,
     label = 'Profile card title: Nationality',
     description = 'The title of the Nationality card on the character Profile panel. Applies the next time character select opens.',
 })
 Config.ui.profile.nationality.description = Kora.config.string(Config.ui.profile.nationality.description, {
-    live = true, maxLength = 48,
+    live = true,
+    maxLength = 48,
     label = 'Profile card description: Nationality',
     description = 'The small line under the Nationality value on the character Profile panel. Leave it empty to show no description; the card then collapses to its title and value. Applies the next time character select opens.',
 })
 Config.ui.profile.citizenId.label = Kora.config.string(Config.ui.profile.citizenId.label, {
-    live = true, minLength = 1, maxLength = 32,
+    live = true,
+    minLength = 1,
+    maxLength = 32,
     label = 'Profile card title: Citizen ID',
     description = 'The title of the Citizen ID card on the character Profile panel. Applies the next time character select opens.',
 })
 Config.ui.profile.citizenId.description = Kora.config.string(Config.ui.profile.citizenId.description, {
-    live = true, maxLength = 48,
+    live = true,
+    maxLength = 48,
     label = 'Profile card description: Citizen ID',
     description = 'The small line under the Citizen ID value on the character Profile panel. Leave it empty to show no description; the card then collapses to its title and value. Applies the next time character select opens.',
 })
-Config.nationalities = Kora.config.list(Config.nationalities, Kora.config.string('', { minLength = 2, maxLength = 32 }), {
-    live = true,
-    label = 'Nationality choices',
-    description = 'The nationalities offered in the Create Identity dropdown. The server rejects a created character whose nationality is not in this list. An empty list turns the field into free text. Applies the next time character select opens.',
-})
+Config.nationalities =
+    Kora.config.list(Config.nationalities, Kora.config.string('', { minLength = 2, maxLength = 32 }), {
+        live = true,
+        label = 'Nationality choices',
+        description = 'The nationalities offered in the Create Identity dropdown. The server rejects a created character whose nationality is not in this list. An empty list turns the field into free text. Applies the next time character select opens.',
+    })
 Config.defaultNationality = Kora.config.string(Config.defaultNationality, {
-    live = true, maxLength = 32,
+    live = true,
+    maxLength = 32,
     label = 'Default nationality',
     description = 'The nationality selected when Create Identity opens. If it is not in the nationality list the first list entry is used. Applies the next time character select opens.',
 })
@@ -120,24 +142,32 @@ Config.arrival.skippable = Kora.config.boolean(Config.arrival.skippable, {
     description = 'When enabled, pressing Space during the arrival flight cuts the camera travel short. The destination still streams in and the ped is still placed normally.',
 })
 Config.arrival.settleMs = Kora.config.number(Config.arrival.settleMs, {
-    min = 0, max = 3000, live = true,
+    min = 0,
+    max = 3000,
+    live = true,
     label = 'Arrival settle time (ms)',
     description = 'How long the ped stays invisible after being placed at the arrival point, so their saved appearance is applied before they appear.',
 })
 Config.arrival.pedFadeMs = Kora.config.number(Config.arrival.pedFadeMs, {
-    min = 0, max = 5000, live = true,
+    min = 0,
+    max = 5000,
+    live = true,
     label = 'Arrival ped fade-in (ms)',
     description = 'How long the ped takes to fade in when the arrival effect starts. 0 shows the ped instantly.',
 })
 Config.arrival.handbackMs = Kora.config.number(Config.arrival.handbackMs, {
-    min = 0, max = 5000, live = true,
+    min = 0,
+    max = 5000,
+    live = true,
     label = 'Camera hand-back time (ms)',
     description = 'How long the camera takes to blend from the arrival shot back to the normal gameplay camera.',
 })
 Config.arrival.zOffset = Kora.config.number(Config.arrival.zOffset, {
-    min = -3.0, max = 3.0, live = true,
+    min = -3.0,
+    max = 3.0,
+    live = true,
     label = 'Arrival height offset',
-    description = 'Added to the arrival point\'s z when the ped is placed, in metres. The ped is not frozen, so it settles onto the ground while still invisible; this only changes the height it starts from. Use a negative value to start lower.',
+    description = "Added to the arrival point's z when the ped is placed, in metres. The ped is not frozen, so it settles onto the ground while still invisible; this only changes the height it starts from. Use a negative value to start lower.",
 })
 Config.arrival.ptfx.enabled = Kora.config.boolean(Config.arrival.ptfx.enabled, {
     live = true,
@@ -150,29 +180,39 @@ Config.arrival.ptfx.synced = Kora.config.boolean(Config.arrival.ptfx.synced, {
     description = 'When enabled, players near the arrival see the effect too: the server checks the request and tells nearby clients to play the effect configured here. When disabled, only the arriving player sees it. Applies to the next arrival.',
 })
 Config.arrival.ptfx.syncRadius = Kora.config.number(Config.arrival.ptfx.syncRadius, {
-    min = 10.0, max = 500.0, live = true,
+    min = 10.0,
+    max = 500.0,
+    live = true,
     label = 'Arrival effect visibility radius',
     description = 'How far from the arrival point, in metres, another player must be to be shown the effect. Only used when the effect is shown to nearby players.',
 })
 Config.arrival.ptfx.asset = Kora.config.string(Config.arrival.ptfx.asset, {
-    live = true, minLength = 1, maxLength = 64,
+    live = true,
+    minLength = 1,
+    maxLength = 64,
     label = 'Arrival effect asset',
     description = 'The particle asset (ptfx dictionary) that holds the arrival effect, for example scr_rcbarry1.',
 })
 Config.arrival.ptfx.effect = Kora.config.string(Config.arrival.ptfx.effect, {
-    live = true, minLength = 1, maxLength = 64,
+    live = true,
+    minLength = 1,
+    maxLength = 64,
     label = 'Arrival effect name',
     description = 'The effect to play from the asset above, for example scr_alien_teleport.',
 })
 Config.arrival.ptfx.scale = Kora.config.number(Config.arrival.ptfx.scale, {
-    min = 0.1, max = 10.0, live = true,
+    min = 0.1,
+    max = 10.0,
+    live = true,
     label = 'Arrival effect scale',
     description = 'Size multiplier for the arrival effect.',
 })
 Config.arrival.ptfx.zOffset = Kora.config.number(Config.arrival.ptfx.zOffset, {
-    min = -5.0, max = 5.0, live = true,
+    min = -5.0,
+    max = 5.0,
+    live = true,
     label = 'Arrival effect height offset',
-    description = 'Raises or lowers the arrival effect relative to the ped\'s feet, in metres.',
+    description = "Raises or lowers the arrival effect relative to the ped's feet, in metres.",
 })
 Config.buckets.enabled = Kora.config.boolean(Config.buckets.enabled, {
     live = true,
