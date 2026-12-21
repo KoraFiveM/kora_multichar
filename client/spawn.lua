@@ -14,21 +14,29 @@ end
 function multicharSpawnText(phrase)
     local key = 'Spawn.' .. phrase
     local translated = Kora.locale.translate('kora_multichar', key)
-    if type(translated) == 'string' and translated ~= key then return translated end
+    if type(translated) == 'string' and translated ~= key then
+        return translated
+    end
 
     local english = Kora.require.current('locales/en.lua')
     return english.Spawn[phrase] or key
 end
 
 local function addLocation(location)
-    if not location or not location.id or not location.coords then return end
+    if not location or not location.id or not location.coords then
+        return
+    end
     spawnLocations[#spawnLocations + 1] = location
     spawnById[location.id] = location
 end
 
 local function normalizeCoords(value)
-    if type(value) ~= 'table' and type(value) ~= 'vector3' and type(value) ~= 'vector4' then return nil end
-    if not value.x or not value.y or not value.z then return nil end
+    if type(value) ~= 'table' and type(value) ~= 'vector3' and type(value) ~= 'vector4' then
+        return nil
+    end
+    if not value.x or not value.y or not value.z then
+        return nil
+    end
     return vector4(value.x + 0.0, value.y + 0.0, value.z + 0.0, value.w or value.h or 0.0)
 end
 
@@ -40,13 +48,19 @@ local function buildLocations(cData, houses, isNew, apartments, deferLast)
     local current = isNew and Config.defaultSpawn or (cData and normalizeCoords(cData.position))
     if current and not apartments then
         addLocation({
-            id = 'current', typeLoc = 'current', label = isNew and multicharSpawnText('first_arrival') or multicharSpawnText('last_location'),
-            description = isNew and multicharSpawnText('first_arrival_description') or multicharSpawnText('last_location_description'),
+            id = 'current',
+            typeLoc = 'current',
+            label = isNew and multicharSpawnText('first_arrival') or multicharSpawnText('last_location'),
+            description = isNew and multicharSpawnText('first_arrival_description')
+                or multicharSpawnText('last_location_description'),
             coords = current,
         })
     elseif deferLast and not isNew and not apartments then
         local deferred = {
-            id = 'current', typeLoc = 'current', label = multicharSpawnText('last_location'), deferred = true,
+            id = 'current',
+            typeLoc = 'current',
+            label = multicharSpawnText('last_location'),
+            deferred = true,
             description = multicharSpawnText('last_location_description'),
         }
         spawnLocations[#spawnLocations + 1] = deferred
@@ -54,9 +68,13 @@ local function buildLocations(cData, houses, isNew, apartments, deferLast)
     end
     for _, configured in ipairs(apartments and {} or Config.spawns) do
         addLocation({
-            id = configured.id, typeLoc = 'normal', spawnloc = configured.id,
-            label = configured.label or configured.id, description = configured.description,
-            coords = configured.coords, preview = configured.preview,
+            id = configured.id,
+            typeLoc = 'normal',
+            spawnloc = configured.id,
+            label = configured.label or configured.id,
+            description = configured.description,
+            coords = configured.coords,
+            preview = configured.preview,
         })
     end
 
@@ -65,17 +83,24 @@ local function buildLocations(cData, houses, isNew, apartments, deferLast)
         local coords = normalizeCoords(house.coords or house.location or house)
         if coords then
             owned[#owned + 1] = {
-                id = ('house:%s'):format(tostring(house.id or key)), typeLoc = 'house', spawnloc = house.id or key,
+                id = ('house:%s'):format(tostring(house.id or key)),
+                typeLoc = 'house',
+                spawnloc = house.id or key,
                 label = house.label or house.name or multicharSpawnText('owned_property'),
-                description = multicharSpawnText('owned_property_description'), coords = coords,
+                description = multicharSpawnText('owned_property_description'),
+                coords = coords,
             }
         end
     end
     table.sort(owned, function(a, b)
-        if a.label ~= b.label then return a.label < b.label end
+        if a.label ~= b.label then
+            return a.label < b.label
+        end
         return a.id < b.id
     end)
-    for _, house in ipairs(owned) do addLocation(house) end
+    for _, house in ipairs(owned) do
+        addLocation(house)
+    end
 
     local starting = {}
     for key, apartment in pairs(type(apartments) == 'table' and apartments or {}) do
@@ -84,16 +109,24 @@ local function buildLocations(cData, houses, isNew, apartments, deferLast)
         local name = tostring(type(apartment) == 'table' and apartment.name or key)
         if coords then
             starting[#starting + 1] = {
-                id = ('apartment:%s'):format(name), typeLoc = 'apartment', apartmentType = name,
-                label = apartment.label or name, description = multicharSpawnText('new_apartment_description'), coords = coords,
+                id = ('apartment:%s'):format(name),
+                typeLoc = 'apartment',
+                apartmentType = name,
+                label = apartment.label or name,
+                description = multicharSpawnText('new_apartment_description'),
+                coords = coords,
             }
         end
     end
     table.sort(starting, function(a, b)
-        if a.label ~= b.label then return a.label < b.label end
+        if a.label ~= b.label then
+            return a.label < b.label
+        end
         return a.id < b.id
     end)
-    for _, apartment in ipairs(starting) do addLocation(apartment) end
+    for _, apartment in ipairs(starting) do
+        addLocation(apartment)
+    end
 end
 
 local openSpawnSelection
@@ -106,10 +139,13 @@ local function publishLocations(cData, isNew, apartments)
         houses = Kora.callback.trigger('qb-spawn:server:getOwnedHouses', cData and cData.citizenid) or {}
     end
     buildLocations(cData, houses, isNew, apartments)
-    if apartments and #spawnLocations == 0 then buildLocations(cData, houses, isNew) end
+    if apartments and #spawnLocations == 0 then
+        buildLocations(cData, houses, isNew)
+    end
     lastIsNew = isNew
     send('multichar:spawn:locations', {
-        locations = spawnLocations, isNew = isNew,
+        locations = spawnLocations,
+        isNew = isNew,
         previewBudgetMs = SceneRuntime.spawnPreviewBudgetMs(),
     })
 end
@@ -139,9 +175,12 @@ end
 ---@return table|nil
 local function resolveArrival(locationId)
     local chosen = spawnById[locationId]
-    if chosen and chosen.coords then return chosen end
+    if chosen and chosen.coords then
+        return chosen
+    end
     return spawnById.current and spawnById.current.coords and spawnById.current
-        or spawnById[(Config.spawns[1] or {}).id] or spawnLocations[1]
+        or spawnById[(Config.spawns[1] or {}).id]
+        or spawnLocations[1]
 end
 
 ---Starts the arrival flight for a logged-in character.
@@ -164,7 +203,9 @@ local function summarise(list)
     local out = {}
     for _, location in ipairs(list) do
         out[#out + 1] = {
-            id = location.id, label = location.label, description = location.description,
+            id = location.id,
+            label = location.label,
+            description = location.description,
             typeLoc = location.typeLoc,
         }
     end
@@ -257,7 +298,8 @@ openSpawnSelection = function(isNew)
     multicharSetClientMode('spawn', true)
     SetNuiFocus(true, true)
     send('multichar:spawn:show', {
-        visible = true, isNew = isNew == true,
+        visible = true,
+        isNew = isNew == true,
         previewBudgetMs = SceneRuntime.spawnPreviewBudgetMs(),
         switchCooldownMs = switchCooldownMs(),
         settleMs = math.max(0, tonumber((Config.spawnSelect or {}).settleMs) or 0),
@@ -268,12 +310,16 @@ openSpawnSelection = function(isNew)
 end
 
 RegisterNetEvent('qb-spawn:client:openUI', function(value)
-    if value ~= true then return end
+    if value ~= true then
+        return
+    end
     if pendingPlay then
         -- setupSpawns may still be building the list when this arrives.
         local play = pendingPlay
         local deadline = GetGameTimer() + 8000
-        while pendingPlay == play and not play.ready and GetGameTimer() < deadline do Wait(0) end
+        while pendingPlay == play and not play.ready and GetGameTimer() < deadline do
+            Wait(0)
+        end
         if pendingPlay == play and play.ready then
             pendingPlay = nil
             local location = resolveArrival(play.locationId)
@@ -284,7 +330,9 @@ RegisterNetEvent('qb-spawn:client:openUI', function(value)
         end
         pendingPlay = nil
     end
-    if apartmentsRouted then return end
+    if apartmentsRouted then
+        return
+    end
     openSpawnSelection(lastIsNew)
 end)
 
@@ -302,13 +350,18 @@ RegisterNUICallback('multichar:spawn:focus', function(data, cb)
         end
     end
     lastFocusAt = GetGameTimer()
-    if location then ok, streamed, reason = SceneRuntime.previewSpawn(location) end
+    if location then
+        ok, streamed, reason = SceneRuntime.previewSpawn(location)
+    end
     cb({ ok = ok, streamed = streamed, reason = reason })
 end)
 
 RegisterNUICallback('multichar:spawn:choose', function(data, cb)
     local location = spawnById[type(data) == 'table' and data.id or nil]
-    if not location then cb({ ok = false }); return end
+    if not location then
+        cb({ ok = false })
+        return
+    end
     if location.typeLoc == 'apartment' and apartmentsStarted() then
         TriggerServerEvent('apartments:server:CreateApartment', location.apartmentType, location.label, true)
         multicharFinishSpawn(location.coords, true)
